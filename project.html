@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgriConnect — Prototype</title>
+  <style>
+    :root{
+      --accent:#2f9e44;
+      --muted:#666;
+      --card:#fff;
+      --bg:#f5f7fb;
+      --glass: rgba(255,255,255,0.7);
+      font-family: Inter, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#111}
+    header{
+      background:linear-gradient(90deg,#0b6b3b20,#2f9e4422);
+      padding:18px 20px; display:flex; align-items:center; justify-content:space-between;
+      position:sticky; top:0; backdrop-filter: blur(6px);
+    }
+    header h1{margin:0;font-size:18px;color:#0b6b3b}
+    .roles{display:flex; gap:8px}
+    .role-btn{padding:8px 12px;border-radius:8px;border:1px solid #d6e8d5;background:#fff;cursor:pointer}
+    .container{max-width:1000px;margin:24px auto;padding:0 16px}
+    .hero{
+      background:var(--card); padding:18px; border-radius:12px; display:flex; gap:16px; align-items:center; box-shadow:0 6px 18px rgba(20,20,20,0.05);
+    }
+    .hero .left{flex:1}
+    .hero h2{margin:0 0 8px 0}
+    .hero p{margin:0;color:var(--muted)}
+    .search{
+      margin-top:12px; display:flex; gap:8px;
+    }
+    input[type="search"]{flex:1;padding:10px;border-radius:10px;border:1px solid #e0e6ea}
+    button.primary{background:var(--accent); color:#fff;border:none;padding:10px 14px;border-radius:10px;cursor:pointer}
+    .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:18px}
+    .card{background:var(--card); padding:14px;border-radius:10px; box-shadow:0 4px 10px rgba(18,18,18,0.04); cursor:pointer}
+    .card h3{margin:0 0 8px 0;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+    footer{max-width:1000px;margin:28px auto;padding:18px;background:var(--card);border-radius:10px;color:var(--muted);text-align:center}
+    /* Dashboard panels */
+    .panel{display:none; margin-top:18px}
+    .panel.active{display:block}
+    .panel .row{display:flex; gap:12px;flex-wrap:wrap}
+    .panel .panel-card{flex:1; min-width:220px; padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfffb);box-shadow:0 6px 18px rgba(40,40,40,0.03)}
+    small{color:var(--muted)}
+    /* simple responsive */
+    @media (max-width:560px){header h1{font-size:16px}.hero{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AgriConnect — Inspire farming & help farmers</h1>
+    <div class="roles">
+      <button class="role-btn" data-role="public">Public</button>
+      <button class="role-btn" data-role="farmer">Farmer</button>
+      <button class="role-btn" data-role="expert">Expert</button>
+      <button class="role-btn" data-role="admin">Admin</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <div class="left">
+        <h2>Build awareness. Connect farmers with help & markets.</h2>
+        <p>Prototype demo: explore resources, get expert guidance, share initiatives, and manage content as an admin.</p>
+        <div class="search">
+          <input type="search" id="q" placeholder="Search guides, crops, initiatives..." />
+          <button class="primary" id="searchBtn">Search</button>
+        </div>
+      </div>
+      <div style="width:220px">
+        <img src="" alt="" style="width:100%;height:100px;background:linear-gradient(90deg,#dff7e0,#f0fff3);border-radius:10px;display:block">
+      </div>
+    </div>
+
+    <!-- Home cards -->
+    <div class="grid" id="homeGrid">
+      <div class="card" data-open="resources">
+        <h3>Farming Resources</h3>
+        <p>Guides, best practices, crop calendars, weather tips and videos for small farmers.</p>
+      </div>
+      <div class="card" data-open="connect">
+        <h3>Connect with Experts</h3>
+        <p>Ask agricultural experts, join Q&A sessions and local initiatives.</p>
+      </div>
+      <div class="card" data-open="market">
+        <h3>Marketplace</h3>
+        <p>Find buyers, list produce, and discover fair pricing & procurement options.</p>
+      </div>
+      <div class="card" data-open="initiatives">
+        <h3>Community Initiatives</h3>
+        <p>Tree-planting, green innovation projects, awareness campaigns and events.</p>
+      </div>
+    </div>
+
+    <!-- Panels for different roles -->
+    <div id="panelPublic" class="panel active">
+      <h3>Public: Learn & Engage</h3>
+      <div class="row">
+        <div class="panel-card">
+          <h4>Featured Article</h4>
+          <small>How small changes improve soil health</small>
+          <p style="margin-top:8px">Simple techniques: mulching, composting, and water conservation.</p>
+        </div>
+        <div class="panel-card">
+          <h4>Events</h4>
+          <small>Local tree plantation — Sat, 10 AM</small>
+          <p style="margin-top:8px">Join volunteer drives, awareness sessions and donate seeds.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="panelFarmer" class="panel">
+      <h3>Farmer Dashboard</h3>
+      <div class="row">
+        <div class="panel-card">
+          <h4>My Crops</h4>
+          <small>12 fields registered</small>
+          <p style="margin-top:8px">Crop suggestions, pest alerts, expected yield estimates.</p>
+        </div>
+        <div class="panel-card">
+          <h4>Connect to Services</h4>
+          <small>Loan, Insurance, Market link</small>
+          <p style="margin-top:8px">Quick links to subsidies, e-market, and extension services.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="panelExpert" class="panel">
+      <h3>Agricultural Expert</h3>
+      <div class="row">
+        <div class="panel-card">
+          <h4>Create Content</h4>
+          <small>Upload guides or record a short video</small>
+          <p style="margin-top:8px">Share best practices and seasonal tips.</p>
+        </div>
+        <div class="panel-card">
+          <h4>Schedule Q&A</h4>
+          <small>Host weekly sessions</small>
+          <p style="margin-top:8px">Answer farmer queries and collaborate with local NGOs.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="panelAdmin" class="panel">
+      <h3>Admin Panel</h3>
+      <div class="row">
+        <div class="panel-card">
+          <h4>Manage Users</h4>
+          <small>Approve experts, verify farmers</small>
+        </div>
+        <div class="panel-card">
+          <h4>Moderate Content</h4>
+          <small>Ensure data accuracy and remove spam</small>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Prototype built for Review 1 • AgriConnect — platform to inspire society about farming & help farmers benefit.
+    </footer>
+  </div>
+
+  <script>
+    // Role buttons show panels
+    document.querySelectorAll('.role-btn').forEach(btn=>{
+      btn.addEventListener('click',()=> {
+        const role = btn.dataset.role;
+        document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+        if(role==='public') document.getElementById('panelPublic').classList.add('active');
+        if(role==='farmer') document.getElementById('panelFarmer').classList.add('active');
+        if(role==='expert') document.getElementById('panelExpert').classList.add('active');
+        if(role==='admin') document.getElementById('panelAdmin').classList.add('active');
+      });
+    });
+
+    // card click open demo alert (replace with real nav)
+    document.querySelectorAll('.card').forEach(c=>{
+      c.addEventListener('click',()=> {
+        alert('Demo navigation: This card would open the detailed section in the real app.\nCard: '+c.querySelector('h3').innerText);
+      });
+    });
+
+    document.getElementById('searchBtn').addEventListener('click',()=>{
+      const q = document.getElementById('q').value.trim();
+      if(!q) { alert('Type something to search (try: compost)'); return; }
+      alert('Search demo: showing results for \"' + q + '\" (in final app this will search guides & articles).');
+    });
+  </script>
+</body>
+</html>
